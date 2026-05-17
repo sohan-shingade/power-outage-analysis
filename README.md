@@ -1,7 +1,63 @@
-# Power Outage Analysis Focuing on Cause and Duration
+# Power Outage Analysis: Cause and Duration
+
 *By Sohan Shingade*
 
-This report presents an end-to-end data analysis project conducted as part of the DSC 80 final project at UC San Diego. The goal is to analyze and predict power outage durations in the United States using a structured dataset and the full data science lifecycle.
+[![Python](https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![pandas](https://img.shields.io/badge/pandas-Data%20Analysis-150458?logo=pandas&logoColor=white)](https://pandas.pydata.org/)
+[![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E?logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
+[![Plotly](https://img.shields.io/badge/Plotly-Visualization-3F4F75?logo=plotly&logoColor=white)](https://plotly.com/)
+
+An end-to-end data science project that investigates whether weather-related power outages last longer than other causes and builds a predictive model for outage duration. Covers the full lifecycle: cleaning, EDA, missingness analysis, hypothesis testing, baseline and final modeling (Linear Regression vs. Random Forest), and fairness evaluation.
+
+```
+Raw Dataset (2,247 outages)     Analysis Pipeline               Prediction
++------------------------+     +---------------------+        +-------------------+
+| OUTAGE.DURATION        |     | Cleaning & EDA      |        | Baseline: LinReg  |
+| CAUSE.CATEGORY         |---->| Missingness (NMAR)  |------->|   RMSE: 6,729 min |
+| CLIMATE.CATEGORY       |     | Hypothesis Testing  |        | Final: RandomForest|
+| STATE, GDP, POP, ...   |     | Permutation Tests   |        |   RMSE: 4,695 min |
++------------------------+     +---------------------+        +-------------------+
+```
+
+---
+
+**Live report:** [sohan-shingade.github.io/power-outage-analysis](https://sohan-shingade.github.io/power-outage-analysis/)
+
+---
+
+### Key Findings
+
+| Finding | Detail |
+|---------|--------|
+| Weather outages are longer | Observed difference of 798 min, p-value = 0.012 |
+| CUSTOMERS.AFFECTED is NMAR | Missingness depends on outage duration (p = 0.019), not population (p = 0.321) |
+| Random Forest beats baseline | 30% RMSE reduction (6,729 --> 4,695 minutes) |
+| No fairness concern | Permutation test p-value = 0.823 for severe-weather vs. other causes |
+
+### Tech Stack
+
+| Category | Tools |
+|----------|-------|
+| Data Processing | `pandas`, `numpy` |
+| Machine Learning | `scikit-learn` (LinearRegression, RandomForestRegressor, StandardScaler, OneHotEncoder) |
+| Visualization | `plotly` (interactive HTML charts) |
+| Statistical Testing | Welch's t-test, permutation tests |
+| Deployment | GitHub Pages with Jekyll (Minima dark theme) |
+
+### Repository Structure
+
+```
+power-outage-analysis/
+  README.md          # This file (also renders as the GitHub Pages report)
+  _config.yml        # Jekyll configuration (Minima dark theme)
+  assets/            # Interactive Plotly HTML visualizations (14 charts)
+    baseline_residuals_vs_predicted.html
+    fairness_permutation_test.html
+    hypothesis_duration_by_weather.html
+    ...
+```
+
+---
 
 ## Introduction
 
